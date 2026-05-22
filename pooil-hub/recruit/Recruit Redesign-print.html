@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Recruit Redesign · Print</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="recruit-tokens.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; }
+  body { font-family: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* Page = landscape Letter (11x8.5 in @ 96dpi = 1056x816) minus 0.5cm margins */
+  .page {
+    width: 1056px;
+    height: 816px;
+    background: white;
+    margin: 24px auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-head {
+    padding: 18px 28px 10px;
+    border-bottom: 1px solid #e6e9f1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .page-head .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: #1E3AFF;
+    background: #eef1ff;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .page-head .title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0b1850;
+    flex: 1;
+  }
+  .page-head .sub {
+    font-size: 11px;
+    color: #94a3b8;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .page-body {
+    flex: 1;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .artboard-wrap {
+    transform-origin: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+  }
+  .phone-grid {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .phone-wrap {
+    text-align: center;
+  }
+  .phone-wrap .label {
+    font-size: 10px;
+    color: #475569;
+    font-family: "IBM Plex Mono", monospace;
+    margin-top: 6px;
+    letter-spacing: .05em;
+  }
+  .phone-frame {
+    width: 240px;
+    height: 506px;
+    background: white;
+    border-radius: 24px;
+    border: 4px solid #0b1850;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,.12);
+  }
+  .phone-frame > div {
+    transform: scale(0.667);
+    transform-origin: top left;
+    width: 360px;
+    height: 760px;
+  }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(160deg, #0b1850 0%, #1e3aff 100%);
+    color: white;
+    padding: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+  .cover h1 {
+    font-size: 56px;
+    line-height: 1.1;
+    font-weight: 800;
+    margin: 24px 0 0;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 .accent { color: #7eb8ff; }
+  .cover .lead {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: .9;
+    margin-top: 20px;
+    max-width: 600px;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .cover-grid > div {
+    background: rgba(255,255,255,.1);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .cover-grid .n {
+    font-size: 32px;
+    font-weight: 800;
+    font-family: "IBM Plex Sans Thai", sans-serif;
+  }
+  .cover-grid .l {
+    font-size: 11px;
+    opacity: .8;
+    margin-top: 2px;
+  }
+  .cover .meta {
+    font-size: 11px;
+    opacity: .7;
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: .05em;
+  }
+
+  /* Section divider page */
+  .divider {
+    background: #f7f8fb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+  }
+  .divider .num {
+    font-size: 100px;
+    font-weight: 800;
+    color: #1E3AFF;
+    line-height: 1;
+    font-family: "IBM Plex Sans Thai", sans-serif;
+  }
+  .divider h2 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #0b1850;
+    margin: 20px 0 8px;
+    line-height: 1.15;
+  }
+  .divider .sub {
+    font-size: 16px;
+    color: #475569;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  @media print {
+    html, body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    @page { size: letter landscape; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="recruit-analysis.jsx"></script>
+<script type="text/babel" src="recruit-admin.jsx"></script>
+<script type="text/babel" src="recruit-builder.jsx"></script>
+<script type="text/babel" src="recruit-candidate.jsx"></script>
+<script type="text/babel" src="recruit-hr-mobile.jsx"></script>
+<script type="text/babel" src="recruit-pipeline.jsx"></script>
+<script type="text/babel" src="recruit-extras-1.jsx"></script>
+<script type="text/babel" src="recruit-extras-2.jsx"></script>
+
+<script type="text/babel">
+// Helper: render a single artboard component scaled to fit a 1000x680 print area
+const PRINT_W = 1000;
+const PRINT_H = 680;
+
+const ArtboardPage = ({ num, title, sub, w, h, Comp, padX = 28, padY = 50 }) => {
+  const availW = PRINT_W - padX * 2;
+  const availH = PRINT_H - padY;
+  const scale = Math.min(availW / w, availH / h, 1);
+  return (
+    <div className="page">
+      <div className="page-head">
+        <span className="num">{num}</span>
+        <span className="title">{title}</span>
+        {sub && <span className="sub">{sub}</span>}
+      </div>
+      <div className="page-body">
+        <div className="artboard-wrap" style={{ width: w, height: h, transform: `scale(${scale})` }}>
+          <Comp />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PhoneSheetPage = ({ num, title, sub, items }) => (
+  <div className="page">
+    <div className="page-head">
+      <span className="num">{num}</span>
+      <span className="title">{title}</span>
+      {sub && <span className="sub">{sub}</span>}
+    </div>
+    <div className="page-body">
+      <div className="phone-grid">
+        {items.map((it, i) => (
+          <div className="phone-wrap" key={i}>
+            <div className="phone-frame">
+              <div className="recruit" style={{ background: "#f7f8fb", display: "flex", flexDirection: "column", height: 760 }}>
+                <it.Comp />
+              </div>
+            </div>
+            <div className="label">{String(it.idx).padStart(2, "0")} · {it.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const Divider = ({ num, title, sub }) => (
+  <div className="page divider">
+    <div className="num">{num}</div>
+    <h2>{title}</h2>
+    <div className="sub">{sub}</div>
+  </div>
+);
+
+const PrintApp = () => (
+  <>
+    {/* COVER */}
+    <div className="page cover">
+      <div>
+        <span className="badge">● Pooil Group · Recruit System</span>
+        <h1>ระบบรับสมัคร<br/>พนักงาน <span className="accent">Redesign</span></h1>
+        <div className="lead">
+          วิเคราะห์ปัญหา · เสนอแนวทาง · ออกแบบใหม่ทั้งระบบ
+          ครอบคลุมฝั่งผู้สมัคร · HR · ผจก.สาขา · ผู้บริหาร
+          ทั้งมือถือและคอมพิวเตอร์
+        </div>
+      </div>
+      <div>
+        <div className="cover-grid">
+          <div><div className="n">13</div><div className="l">Sections</div></div>
+          <div><div className="n">30+</div><div className="l">หน้าจอ</div></div>
+          <div><div className="n">4</div><div className="l">บทบาทผู้ใช้</div></div>
+          <div><div className="n">2</div><div className="l">Platforms</div></div>
+        </div>
+        <div className="meta" style={{ marginTop: 28 }}>21 พ.ค. 2569 · prepared for pooilgroup</div>
+      </div>
+    </div>
+
+    {/* 01 ANALYSIS */}
+    <Divider num="01" title="วิเคราะห์ปัญหา"
+      sub="7 ปัญหาหลักจากภาพหน้าจอที่ส่งมา · พร้อมวิธีแก้ทุกข้อ"/>
+    <ArtboardPage num="01" title="วิเคราะห์ปัญหา · 7 ข้อ + วิธีแก้" sub="Analysis"
+      w={1900} h={1480} Comp={AnalysisFrame}/>
+
+    {/* 02 ADMIN HR */}
+    <Divider num="02" title="ฝั่ง HR · 3 หน้าหลัก (Desktop)"
+      sub="รายการประกาศ + Funnel · ดูใบสมัคร + AI Score · สร้างฟอร์ม + Live Preview"/>
+    <ArtboardPage num="02-A" title="รายการประกาศ + Funnel" sub="Postings list"
+      w={1400} h={1080} Comp={PostingsList}/>
+    <ArtboardPage num="02-B" title="ดูใบสมัคร + AI Score" sub="Applicant detail"
+      w={1400} h={1240} Comp={ApplicantDetail}/>
+    <ArtboardPage num="02-C" title="สร้างฟอร์ม + พรีวิวมือถือ" sub="Form builder"
+      w={1400} h={1080} Comp={FormBuilderRecruit}/>
+
+    {/* 03 CANDIDATE FLOW */}
+    <Divider num="03" title="ฝั่งผู้สมัคร · 9 หน้า (Mobile)"
+      sub="Landing → Start → OTP → ข้อมูล → ประสบการณ์ → ทักษะ → IQ → ตรวจ → ส่งสำเร็จ"/>
+    <PhoneSheetPage num="03-A" title="ผู้สมัคร · หน้า 01-05" sub="Candidate flow"
+      items={CandidateScreens.slice(0, 5).map((s, i) => ({ idx: i + 1, label: s.label, Comp: s.Comp }))}/>
+    <PhoneSheetPage num="03-B" title="ผู้สมัคร · หน้า 06-09" sub="Candidate flow"
+      items={CandidateScreens.slice(5).map((s, i) => ({ idx: i + 6, label: s.label, Comp: s.Comp }))}/>
+
+    {/* 04 HR MOBILE */}
+    <Divider num="04" title="ฝั่ง HR บนมือถือ · 9 หน้า"
+      sub="Triage ใบสมัครใหม่ใน 2 นาที · นัดสัมภาษณ์จากมือถือ · ระหว่างเดินทาง"/>
+    <PhoneSheetPage num="04-A" title="HR Mobile · 01-05" sub="HR mobile flow"
+      items={HRScreens.slice(0, 5).map((s, i) => ({ idx: i + 1, label: s.label, Comp: s.Comp }))}/>
+    <PhoneSheetPage num="04-B" title="HR Mobile · 06-09" sub="HR mobile flow"
+      items={HRScreens.slice(5).map((s, i) => ({ idx: i + 6, label: s.label, Comp: s.Comp }))}/>
+
+    {/* 05 PIPELINE */}
+    <Divider num="05" title="Pipeline · Kanban + สาขาแจ้งขาดคน"
+      sub="ลากย้าย stage · filter ตามตำแหน่ง · เห็นว่าต้องเคลียอะไร · สาขาขาดใคร"/>
+    <ArtboardPage num="05-A" title="Kanban (Desktop)" sub="Drag to move stage"
+      w={1500} h={1080} Comp={PipelineDesktop}/>
+    <ArtboardPage num="05-B" title="สาขาแจ้งขาดคน" sub="Branch needs"
+      w={1500} h={1000} Comp={BranchNeedsPage}/>
+    <PhoneSheetPage num="05-C" title="Kanban (Mobile)" sub="Pipeline mobile"
+      items={[{ idx: 1, label: "Pipeline mobile", Comp: PipelineMobile }]}/>
+
+    {/* 06 PORTAL */}
+    <Divider num="06" title="ใบสมัครของฉัน (Candidate Portal)"
+      sub="ผู้สมัครเช็คสถานะเองได้ ไม่ต้องล็อกอิน · ลด HR ตอบ 'ผ่านหรือยัง?'"/>
+    <PhoneSheetPage num="06" title="My Applications" sub="Candidate portal"
+      items={[
+        { idx: 1, label: "รายการใบสมัครของฉัน", Comp: MyApplicationsList },
+        { idx: 2, label: "สถานะ + Timeline", Comp: MyApplicationDetail },
+      ]}/>
+
+    {/* 07 BLACKLIST */}
+    <Divider num="07" title="Blacklist"
+      sub="ระบบเช็คอัตโนมัติทุกใบสมัครใหม่ · 3 ระดับ Low / Medium / Critical"/>
+    <ArtboardPage num="07" title="Blacklist · จัดการ" sub="Blacklist system"
+      w={1400} h={1000} Comp={BlacklistDesktop}/>
+
+    {/* 08 MESSAGING */}
+    <Divider num="08" title="Messaging Hub"
+      sub="ทุกการคุยรวมที่เดียว · LINE/SMS/Email · template + AI ช่วยร่าง · audit trail"/>
+    <ArtboardPage num="08-A" title="Messaging Hub (Desktop)" sub="3-pane inbox"
+      w={1500} h={900} Comp={MessagingDesktop}/>
+    <PhoneSheetPage num="08-B" title="Messaging (Mobile)" sub="Mobile inbox"
+      items={[{ idx: 1, label: "Inbox + conversation list", Comp: MessagingMobile }]}/>
+
+    {/* 09 CALENDAR */}
+    <Divider num="09" title="ปฏิทินสัมภาษณ์ + Scorecard"
+      sub="Week view · conflict detection · scorecard 5 มิติระหว่างสัมภาษณ์"/>
+    <ArtboardPage num="09-A" title="Week View (Desktop)" sub="Calendar"
+      w={1500} h={920} Comp={CalendarDesktop}/>
+    <PhoneSheetPage num="09-B" title="Calendar + Scorecard (Mobile)" sub="Interview tools"
+      items={[
+        { idx: 1, label: "ปฏิทิน · วันนี้", Comp: CalendarMobile },
+        { idx: 2, label: "Scorecard ระหว่างสัมภาษณ์", Comp: InterviewScorecard },
+      ]}/>
+
+    {/* 10 EXEC */}
+    <Divider num="10" title="Dashboard ผู้บริหาร"
+      sub="5 KPIs · Funnel trend · Source ROI · Time-to-hire · HR performance"/>
+    <ArtboardPage num="10" title="Dashboard ภาพรวม 30 วัน" sub="Exec dashboard"
+      w={1500} h={1080} Comp={ExecDashboard}/>
+
+    {/* 11 OPS */}
+    <Divider num="11" title="Talent Pool + Auto-screen Rules"
+      sub="เก็บคนเก่งไว้เรียกกลับ · กฎอัตโนมัติลดงาน HR 60%"/>
+    <ArtboardPage num="11-A" title="Talent Pool" sub="Returning candidates"
+      w={1500} h={900} Comp={TalentPoolDesktop}/>
+    <ArtboardPage num="11-B" title="Auto-screen Rules" sub="Automation engine"
+      w={1500} h={900} Comp={AutoScreenRules}/>
+
+    {/* 12 REFERRAL */}
+    <Divider num="12" title="โปรแกรมแนะนำเพื่อน"
+      sub="ช่องทาง conversion สูงสุดใน F&B · cost-per-hire ต่ำกว่า ads 3-5x"/>
+    <PhoneSheetPage num="12-A" title="Refer (Mobile · Employee)" sub="Employee app"
+      items={[{ idx: 1, label: "พนักงาน · ลิงค์ + bounty", Comp: ReferralMobile }]}/>
+    <ArtboardPage num="12-B" title="Referral Admin" sub="HR admin view"
+      w={1500} h={900} Comp={ReferralAdmin}/>
+
+    {/* 13 SETTINGS */}
+    <Divider num="13" title="ตั้งค่า · Permission + PDPA"
+      sub="Role-based access · Compliance ตามกฎหมายไทย · เลี่ยงค่าปรับสูงสุด ฿5M"/>
+    <ArtboardPage num="13-A" title="Permission / Roles" sub="Access control"
+      w={1500} h={1000} Comp={PermissionSettings}/>
+    <ArtboardPage num="13-B" title="PDPA / Privacy" sub="Compliance"
+      w={1500} h={1080} Comp={PDPASettings}/>
+
+    {/* END */}
+    <div className="page cover" style={{ background: "linear-gradient(135deg, #f7f8fb, white)", color: "#0b1850" }}>
+      <div>
+        <span className="badge" style={{ background: "#eef1ff", color: "#1E3AFF" }}>● จบรายงาน</span>
+        <h1 style={{ color: "#0b1850" }}>ขอบคุณครับ</h1>
+        <div className="lead" style={{ color: "#475569" }}>
+          ทั้งหมดนี้ทำงานได้บน design canvas — เปิด Recruit Redesign.html
+          เพื่อสำรวจแบบ interactive · ลากจัดเรียง · เปิดเต็มจอแต่ละ artboard
+        </div>
+      </div>
+      <div className="meta" style={{ color: "#94a3b8" }}>pooilgroup · Recruit Redesign · 21 พ.ค. 2569</div>
+    </div>
+
+    {/* Auto-print */}
+    <PrintTrigger/>
+  </>
+);
+
+const PrintTrigger = () => {
+  React.useEffect(() => {
+    const trigger = async () => {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      setTimeout(() => { window.print(); }, 800);
+    };
+    trigger();
+  }, []);
+  return null;
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(<PrintApp/>);
+</script>
+</body>
+</html>

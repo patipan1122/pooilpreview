@@ -1,0 +1,170 @@
+/* CashHub redesign — design tokens.
+   Visual DNA pulled from the existing pooilgroup.vercel.app:
+   - Two-tone Thai headlines (navy + electric blue)
+   - Numbered section pills
+   - Clean white, restrained color, blue brand accent
+*/
+
+:root {
+  /* brand */
+  --brand: #1E3AFF;
+  --brand-700: #1830d4;
+  --brand-50: #eef1ff;
+  --brand-100: #dde4ff;
+  --navy: #0b1850;
+  --navy-2: #1a2566;
+
+  /* surface */
+  --bg: #ffffff;
+  --bg-2: #f7f8fb;
+  --bg-3: #f0f2f7;
+  --border: #e6e9f1;
+  --border-strong: #d3d8e4;
+
+  /* text */
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #94a3b8;
+
+  /* status */
+  --ok: #16a34a;
+  --ok-soft: #dcfce7;
+  --pending: #f5b800;
+  --pending-soft: #fef6cf;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+
+  /* radii */
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
+  --r-4: 18px;
+
+  /* shadow */
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-3: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+
+  /* fonts */
+  --f-display: "IBM Plex Sans Thai", "IBM Plex Sans", -apple-system, system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Thai", "IBM Plex Sans", -apple-system, system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ───── base ───── */
+.cashhub {
+  font-family: var(--f-body);
+  font-feature-settings: "ss01", "tnum";
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.cashhub * { box-sizing: border-box; }
+
+/* ───── pill: numbered section badge ───── */
+.ch-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: var(--brand-50);
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.ch-section-pill .num {
+  background: var(--brand);
+  color: white;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+/* ───── two-tone Thai title ───── */
+.ch-title {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  font-size: 48px;
+  line-height: 1.08;
+  margin: 0;
+}
+.ch-title .accent { color: var(--brand); }
+
+/* ───── chips & buttons ───── */
+.ch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-2);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ch-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.ch-chip.ghost { background: transparent; }
+
+.ch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  border: 0;
+  cursor: pointer;
+}
+.ch-btn.secondary {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.ch-btn.ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+
+/* ───── tabular numerals ───── */
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* ───── cards ───── */
+.ch-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+}
+
+/* ───── status dots ───── */
+.dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+.dot.ok { background: var(--ok); }
+.dot.pending { background: var(--pending); }
+.dot.danger { background: var(--danger); }
+.dot.empty { background: #d8dce6; }
+
+/* ───── tiny sparkline path style ───── */
+.spark { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+/* ───── scrollbar hide ───── */
+.no-scroll::-webkit-scrollbar { display: none; }
+.no-scroll { scrollbar-width: none; }
